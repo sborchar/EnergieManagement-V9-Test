@@ -1,0 +1,4 @@
+// Only publishable configuration; no private data or credentials embedded.
+window.V9_CLOUD_CONFIG={url:'',key:''};
+const setup=document.getElementById('setupForm');
+setup.addEventListener('submit',e=>{e.preventDefault();const url=document.getElementById('projectUrl').value.trim().replace(/\/(rest\/v1)?\/?$/,'');const key=document.getElementById('publishKey').value.trim();if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||!/^sb_publishable_[\w-]+$/.test(key)){document.getElementById('setupStatus').textContent='Bitte gültige Supabase-Projektadresse und Publishable Key eingeben.';return}window.V9_CLOUD_CONFIG.url=url;window.V9_CLOUD_CONFIG.key=key;document.getElementById('setupStatus').textContent='Verbindung übernommen. Jetzt anmelden.';document.getElementById('publishKey').value='';});
